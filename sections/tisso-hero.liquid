@@ -1,0 +1,76 @@
+<section class="tisso-hero">
+  {% if section.settings.hero_image != blank %}
+    <img
+      src="{{ section.settings.hero_image | image_url: width: 2200 }}"
+      alt="{{ section.settings.heading | escape }}"
+      class="tisso-hero__image"
+      loading="eager"
+      width="2200"
+      height="900"
+    >
+  {% endif %}
+
+  <div class="tisso-hero__content">
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.text }}</p>
+
+    {% if section.settings.button_label != blank %}
+      <a href="{{ section.settings.button_link }}" class="tisso-hero__button">
+        {{ section.settings.button_label }}
+        <span>→</span>
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+<div class="tisso-strip">
+  {{ section.settings.strip_text }}
+</div>
+
+{% schema %}
+{
+  "name": "text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero background image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Gift Guide"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "text",
+      "default": "Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "strip_text",
+      "label": "Strip text",
+      "default": "SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tisso Hero"
+    }
+  ]
+}
+{% endschema %}
